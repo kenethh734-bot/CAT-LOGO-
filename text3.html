@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PK Parfums - Catálogo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f4f4}
+
+/* Pantalla de Bienvenida (Portada) */
+#welcome{
+height:100vh;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#07131f,#0f2b46,#1a1a1a);
+overflow:hidden;position:fixed;inset:0;z-index:9999;color:white;
+}
+.shape{position:absolute;border-radius:12px;opacity:.25;animation:float 8s infinite ease-in-out}
+.s1{width:120px;height:120px;background:#ffd700;top:10%;left:10%}
+.s2{width:80px;height:80px;background:#00d4ff;top:70%;left:20%}
+.s3{width:150px;height:150px;background:#ffd700;right:10%;top:20%;transform:rotate(45deg)}
+@keyframes float{50%{transform:translateY(-30px) rotate(20deg)}}
+.panel{background:rgba(0,0,0,.5);padding:30px;border-radius:20px;text-align:center;width:90%;max-width:450px}
+.panel input{width:100%;padding:14px;border-radius:10px;border:none;margin:15px 0;text-align:center;font-size:16px}
+.panel button{padding:14px 25px;border:none;border-radius:10px;background:#ffd700;font-weight:bold;cursor:pointer;font-size:16px;transition:0.3s}
+.panel button:hover{background:#e6c200}
+
+/* Interfaz del Catálogo */
+header{
+background:linear-gradient(135deg,#07131f,#0f2b46);
+color:white;padding:20px;text-align:center;position:sticky;top:0;z-index:100;
+}
+.logoBanner{font-size:38px;font-weight:bold;letter-spacing:2px}
+.saludo{margin-top:10px;font-size:18px;color:#ffd700}
+#catalogo{display:none}
+#busqueda{width:95%;margin:20px auto;display:block;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+
+/* Cuadrícula de Tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:20px;max-width:1200px;margin:0 auto}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:between}
+.card img{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:15px}
+.card h2{font-size:20px;margin-bottom:8px;color:#333}
+.precio{font-weight:bold;color:#0a6;margin:8px 0;font-size:16px}
+.card b{display:block;margin-top:10px;color:#555}
+.card ul{margin-top:5px;padding-left:20px;color:#666}
+.card li{margin-bottom:3px}
+
+/* Botón de WhatsApp */
+.whatsapp{
+position:fixed;bottom:20px;right:20px;background:#25D366;color:white;
+width:60px;height:60px;border-radius:50%;text-decoration:none;
+font-size:30px;display:flex;justify-content:center;align-items:center;
+box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:999;transition:0.3s}
+.whatsapp:hover{transform:scale(1.1)}
+</style>
+<script>
+function entrar(){
+ let nombre = document.getElementById('nombre').value;
+ if(nombre.trim() !== ""){
+   document.getElementById('welcome').style.display = 'none';
+   document.getElementById('catalogo').style.display = 'block';
+   document.getElementById('saludo').innerText = "¡Hola, " + nombre + "! Bienvenido a nuestra tienda.";
+ } else {
+   alert("Por favor, introduce tu nombre para ingresar al catálogo.");
+ }
+}
+
+function filtrar(){
+ let q = document.getElementById('busqueda').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(c=>{
+   c.style.display = c.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+ });
+}
+</script>
+</head>
+<body>
+
+<!-- Pantalla de Bienvenida (Portada) -->
+<div id="welcome">
+<div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+<div class="panel">
+ <h1>PK PARFUMS</h1>
+ <p>Bienvenido a nuestro catálogo</p>
+ <input id="nombre" placeholder="Escribe tu nombre">
+ <button onclick="entrar()">Entrar al catálogo</button>
+</div>
+</div>
+
+<!-- Contenido del Catálogo -->
+<div id="catalogo">
+ <header>
+ <div class="logoBanner">PK PARFUMS</div>
+ <div id="saludo" class="saludo"></div>
+ </header>
+
+ <input id="busqueda" onkeyup="filtrar()" placeholder="Buscar perfume...">
+
+ <div class="grid">
+
+ <!-- 1. Light Blue -->
+ <div class="card">
+ <!-- Link corregido aquí -->
+ <img src="https://i.postimg.cc/50Mm75Y0/descarga.webp" alt="Dolce & Gabbana Light Blue">
+ <h2>Dolce & Gabbana Light Blue</h2>
+ <p class="precio">5 ml: $85MXN | 10 ml: $150MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Limón siciliano🍋</li>
+   <li>Manzana verde🍏</li>
+   <li>Bambú🎍</li>
+   <li>Jazmín🌸</li>
+   <li>Cedro🪵</li>
+   <li>Ámbar🍯</li>
+ </ul>
+ </div>
+
+ <!-- 2. YSL Y -->
+ <div class="card">
+ <img src="https://i.postimg.cc/LXMVCkYf/yves-saint-laurent-014046ys-1.jpg" alt="Yves Saint Laurent Y EDP">
+ <h2>Yves Saint Laurent Y EDP</h2>
+ <p class="precio">5 ml: $150MXN | 10 ml: $290MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Manzana🍏</li>
+   <li>Jengibre🫚</li>
+   <li>Bergamota🍋‍🟩</li>
+   <li>Salvia🪻</li>
+   <li>Enebro🫐</li>
+   <li>Ámbar y haba tonka🫒</li>
+ </ul>
+ </div>
+
+ <!-- 3. Azzaro The Most Wanted -->
+ <div class="card">
+ <img src="https://i.postimg.cc/1tZKC0n4/71x-WPhvdwf-L-AC-UF1000-1000-QL80.jpg" alt="Azzaro The Most Wanted EDT">
+ <h2>Azzaro The Most Wanted EDT</h2>
+ <p class="precio">5 ml: $60MXN | 10 ml: $100MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Cardamomo🫒</li>
+   <li>Toffee🍮</li>
+   <li>Madera de ámbar🪵</li>
+ </ul>
+ </div>
+
+ <!-- 4. Armaf 9 AM Dive -->
+ <div class="card">
+ <!-- Link corregido aquí -->
+ <img src="https://i.postimg.cc/3RHZSj44/71Wi16-s-Qv-L.jpg" alt="Armaf 9 AM Dive">
+ <h2>Armaf 9 AM Dive</h2>
+ <p class="precio">5 ml: $60MXN | 10 ml: $100MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Limón🍋</li>
+   <li>Menta🍃</li>
+   <li>Pimienta rosa🌶️</li>
+   <li>Lavanda🪻</li>
+   <li>Vetiver🌿</li>
+   <li>Sándalo🌲</li>
+ </ul>
+ </div>
+
+ <!-- 5. Lattafa Khamrah -->
+ <div class="card">
+ <img src="https://i.postimg.cc/76yNs1GV/lattafa-khamrah-perfume-spiced-dates-vanilla.png" alt="Lattafa Khamrah">
+ <h2>Lattafa Khamrah</h2>
+ <p class="precio">5 ml: $60MXN | 10 ml: $100MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Canela🪾</li>
+   <li>Nuez moscada🫘</li>
+   <li>Dátiles🫘</li>
+   <li>Praliné🍯</li>
+   <li>Vainilla🍦</li>
+   <li>Ámbar🍯</li>
+ </ul>
+ </div>
+
+ <!-- 6. Lattafa Atlas -->
+ <div class="card">
+ <img src="https://i.postimg.cc/26fxcdb8/images-(75).jpg" alt="Lattafa Atlas">
+ <h2>Lattafa Atlas</h2>
+ <p class="precio">5 ml: $70MXN | 10 ml: $130MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Notas marinas🌊</li>
+   <li>Sal🧂</li>
+   <li>Ámbar gris🍯</li>
+   <li>Maderas🪵</li>
+ </ul>
+ </div>
+
+ <!-- 7. Dior Sauvage -->
+ <div class="card">
+ <img src="https://i.postimg.cc/qRdGbchk/15358058270-sauvage-edp-685dc05ab98b9.jpg" alt="Dior Sauvage EDP">
+ <h2>Dior Sauvage EDP</h2>
+ <p class="precio">5 ml: $180MXN | 10 ml: $310MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Bergamota🍋‍🟩</li>
+   <li>Pimienta de Sichuan🌶️</li>
+   <li>Lavanda🪻</li>
+   <li>Ambroxan🍯</li>
+   <li>Vainilla🍦</li>
+ </ul>
+ </div>
+
+ <!-- 8. Invictus -->
+ <div class="card">
+ <img src="https://i.postimg.cc/nV1K3Jc9/10006-6.jpg" alt="Invictus EDT">
+ <h2>Invictus EDT</h2>
+ <p class="precio">5 ml: $110MXN | 10 ml: $200MXN</p>
+ <b>Notas olfativas:</b>
+ <ul>
+   <li>Toronja🍊</li>
+   <li>Notas marinas🌊</li>
+   <li>Laurel🌿</li>
+   <li>Madera de gaiac🪵</li>
+   <li>Ámbar gris🍯</li>
+ </ul>
+ </div>
+
+ </div>
+
+ <!-- Botón Flotante de WhatsApp -->
+ <a href="https://wa.me/+522361230597" class="whatsapp" target="_blank">💬</a>
+</div>
+
+</body>
+</html>
